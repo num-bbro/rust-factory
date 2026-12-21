@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     cargo build --release --locked -p app && cp target/release/app /app
 
 # --- runtime stage: no shell, no package manager, non-root (uid 65532) -----------------------
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:cb87acc574abe719b6e5c547384defa2f7b1f24af9605d3f618cf852495d8be2
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 ARG VERSION=dev
 LABEL org.opencontainers.image.source="https://github.com/num-bbro/rust-factory" \
       org.opencontainers.image.description="Rust software factory example service" \
